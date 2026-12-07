@@ -1,0 +1,6 @@
+Jumlah pasangan titik yang sama (lolos pemeriksaan maju-mundur): 22
+                         sebelum rect.   sesudah rect.
+rata-rata |y_kiri-y_kanan|     13.743 px      31.298 px
+median    |y_kiri-y_kanan|     14.274 px      33.915 px
+persentil 95                   16.187 px      34.924 px
+pasangan dengan selisih <= 1 px    0.0 %         0.0 %

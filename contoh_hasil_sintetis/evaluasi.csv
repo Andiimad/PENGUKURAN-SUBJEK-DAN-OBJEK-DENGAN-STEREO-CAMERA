@@ -1,0 +1,9 @@
+besaran,n_frame,median_program_cm,std_cm,manual_cm,selisih_cm,galat_persen
+Tinggi orang,5,170.18,0.35,170.0,0.18,0.10
+Jarak orang (kedalaman Z),5,295.76,0.00,300.0,-4.24,-1.41
+Jarak orang (Euclid),5,296.86,0.01,,,
+Objek: panjang,5,20.02,0.26,20.0,0.02,0.10
+Objek: lebar,3,8.76,0.35,,,
+Objek: tinggi,5,29.20,0.12,30.0,-0.80,-2.67
+Jarak objek (kedalaman Z),5,242.68,0.43,240.0,2.68,1.12
+Jarak objek (Euclid),5,242.85,0.44,,,

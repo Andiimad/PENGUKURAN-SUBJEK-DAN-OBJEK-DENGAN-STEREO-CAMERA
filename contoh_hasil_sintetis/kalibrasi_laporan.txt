@@ -1,0 +1,36 @@
+Pasangan valid: 24 dari 24
+
+Cakupan sudut chessboard pada gambar (jumlah titik per sel, 4 x 3; sel 0 = BELUM tercakup):
+  KIRI:
+         4    56    44     6
+        52   354   281    74
+        24   146   255     0
+  ! 1 sel kosong di kamera KIRI -> distorsi di area itu tidak terkalibrasi. Tambah gambar dengan papan di pojok-pojok gambar.
+  KANAN:
+        10    60    43     2
+       103   337   299    25
+        54   168   195     0
+  ! 1 sel kosong di kamera KANAN -> distorsi di area itu tidak terkalibrasi. Tambah gambar dengan papan di pojok-pojok gambar.
+  membuang 2 pasangan dengan error > 1.00 px: ['left_009.png', 'left_010.png']
+
+=== KALIBRASI KAMERA TUNGGAL (22 pasangan, gambar 1280x720) ===
+Kamera KIRI  RMS reproyeksi = 0.114 px | fx=700.4 fy=700.7 cx=639.9 cy=359.0
+   distorsi = [-9.8778e-02  3.7868e-02 -2.7995e-04  4.9891e-05  0.0000e+00]
+   error per gambar: min 0.056  median 0.086  maks 0.217 px
+Kamera KANAN  RMS reproyeksi = 0.126 px | fx=699.6 fy=699.5 cx=639.6 cy=359.7
+   distorsi = [-0.1209  0.0519  0.0001 -0.0002  0.    ]
+   error per gambar: min 0.057  median 0.094  maks 0.247 px
+
+=== KALIBRASI STEREO ===
+RMS reproyeksi stereo = 0.130 px
+T (kiri->kanan) = [-5.996, -0.017, -0.091] cm  -> baseline = 5.997 cm
+Rotasi relatif (derajat) = [0.348 0.826 0.403]
+
+=== RECTIFICATION ===
+fokus rectified f = 690.5 px | baseline B = 5.997 cm | cx=609.0 cy=359.2
+ROI valid kiri = (0, 0, 1280, 719) | kanan = (0, 0, 1280, 720)
+Selisih baris (y_kiri - y_kanan) sudut chessboard setelah rectification: rata-rata 0.103 px, maks 1.237 px
+Validasi skala (triangulasi): ukuran kotak = 2.502 cm vs asli 2.500 cm -> galat 0.07%
+
+Tersimpan: uji_sintetis/calib.npz
+Panduan: RMS < ~0.5 px dan selisih baris < ~0.5 px = baik. Galat skala > 2% -> cek --square / ulangi pengambilan gambar.

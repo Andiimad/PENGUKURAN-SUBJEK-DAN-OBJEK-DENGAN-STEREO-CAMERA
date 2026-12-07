@@ -1,0 +1,10 @@
+Besaran                           n   Program     Std    Manual   Selisih    Galat
+----------------------------------------------------------------------------------
+Tinggi orang                      9    39.4 cm   3.0 cm         -         -        -
+Jarak orang (kedalaman Z)        22    68.7 cm   1.6 cm         -         -        -
+Jarak orang (Euclid)             22    68.9 cm   1.8 cm         -         -        -
+Objek: panjang                   20     9.5 cm   0.7 cm     9.5 cm    -0.0 cm    -0.2%
+Objek: lebar                     20     6.9 cm   0.5 cm     7.0 cm    -0.1 cm    -1.1%
+Objek: tinggi                    16     0.9 cm   0.2 cm         -         -        -
+Jarak objek (kedalaman Z)        20    36.9 cm   4.1 cm         -         -        -
+Jarak objek (Euclid)             20    37.2 cm   4.2 cm         -         -        -

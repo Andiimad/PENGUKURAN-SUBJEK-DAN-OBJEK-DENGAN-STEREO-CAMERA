@@ -1,0 +1,6 @@
+Penyelaras otomatis (dari 6 frame contoh video):
+  urutan kiri/kanan: median |dy| sekarang = 25.46 px, bila ditukar = 1.64 px
+  -> kiri/kanan DITUKAR otomatis (jauh lebih sejajar). Tambahkan --swap pada perintah berikutnya agar tidak perlu menebak ulang.
+  sisa vertikal (frame uji yang tidak dipakai memasang model): sebelum = 1.64 px, sesudah = 0.67 px (dalam +-1 px: 36% -> 80%)
+  koreksi DIPAKAI (hanya arah vertikal): beda skala vertikal +1.52% | rotasi +0.021 derajat | geser +0.06 px
+  catatan: beda skala >0,5% biasanya karena fokus/zoom webcam berbeda dari saat kalibrasi. Koreksi ini hanya memperbaiki baris; skala disparity (jarak) bisa tetap meleset beberapa persen. Untuk hasil terbaik kalibrasi ulang dengan fokus dikunci (manual) lalu rekam dengan fokus yang sama.

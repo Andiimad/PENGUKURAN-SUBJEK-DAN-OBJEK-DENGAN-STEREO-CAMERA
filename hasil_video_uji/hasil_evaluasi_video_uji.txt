@@ -1,0 +1,48 @@
+EVALUASI PADA VIDEO ANDA (video_uji.mp4 + calib_stereo.npz)
+Ukuran manual: tinggi badan 171 cm; benda 9,5 x 6 x 7 cm.
+
+1) TEMUAN PADA DATA ANDA (otomatis dicetak oleh 4_ukur.py, tersimpan di penyelaras.txt)
+   - Urutan kiri/kanan video TERBALIK terhadap kalibrasi (median |dy| 25,5 px; setelah ditukar 1,6 px).
+   - Sisa selisih baris setelah ditukar ~1,6 px dengan pola skala vertikal +1,5% (kamera kanan vs kiri):
+     kemungkinan fokus/zoom webcam saat merekam berbeda dari saat kalibrasi.
+     Setelah koreksi vertikal otomatis: 0,46 px pada frame t=5 s (81% titik dalam +-1 px; diuji pada frame yang tidak dipakai
+     memasang model: 1,64 -> 0,67 px). Lihat bukti_sebaris.png.
+   - Rectification bawaan file kalibrasi memotong tepi (f=1140 px) sehingga kepala terpotong; --alpha 1 memakai
+     bidang pandang penuh (f=948 px) dan kepala sampai kaki terlihat.
+
+2) HASIL
+   Besaran                      Program        Manual     Galat
+   Tinggi badan (68 frame)      169,3 cm +-2,0  171,0 cm   -1,0%
+   Benda: sisi 1 (tinggi muka)  9,5 cm +-0,7    9,5 cm     -0,2%
+   Benda: sisi 2 (lebar muka)   6,9 cm +-0,5    7,0 cm     -1,1%
+   Benda: sisi 3 (tebal)        tidak terlihat (0,9 cm)  6,0 cm   -  (lihat catatan)
+
+3) CATATAN JUJUR
+   - Tinggi badan: jarak orang terukur 250,5 cm. Tanpa koreksi vertikal: 168,7 +-3,9 cm (-1,3%), jadi koreksi
+     terutama mengurangi sebaran (3,9 -> 2,0 cm). Saya juga mencoba koreksi skala yang ikut menggeser kolom
+     (isotropik): tinggi menjadi ~159 cm (-7%; diuji pada t=6-6,3 s). Yang dipakai adalah koreksi vertikal-saja karena hanya bagian itu
+     yang benar-benar terukur dari baris gambar, tetapi pilihan itu saya ambil SETELAH melihat angka pembanding,
+     jadi anggap -1% sebagai hasil pada satu video, bukan jaminan. Lantai (putih polos) tidak terdeteksi, sehingga
+     tinggi = ujung kepala (rambut) sampai ujung kaki pada kamera yang dianggap tegak.
+   - Benda saat orang berdiri (jarak ~2,4 m): hanya ~35x45 piksel, putih polos, dan resolusi kedalaman ~4-5 cm per
+     piksel disparity; ukurannya tidak bisa diandalkan (10-13 cm, tangan ikut). Karena itu benda diukur pada
+     momen close-up (detik 18,2-18,9, jarak ~37-45 cm) saat sisi mukanya menghadap kamera. Jendela waktu dan titik
+     benih itu saya pilih dengan melihat frame; jendela lain (mis. 17,4-17,7) menghasilkan angka salah karena
+     jari ikut terpilih.
+   - Dimensi ke-3 (6 cm) tidak terukur: pada pandangan menghadap muka, tebal benda hampir tidak terlihat. Pada
+     frame saat benda dimiringkan jaraknya <30 cm, di luar jangkauan disparity (maks. 384 px) dan permukaannya
+     polos. "Sejauh yang terlihat kamera" = dua sisi muka.
+   - Dua webcam tidak sinkron perangkat keras; orang yang bergerak memperbesar sebaran.
+   - Saran terbaik: kalibrasi ulang dengan fokus dikunci manual (skala disparity tidak bisa dikoreksi dari baris),
+     rekam dengan fokus sama, orang berdiri 3-3,5 m agar seluruh badan masuk bingkai, dan benda berpola/bertekstur.
+
+4) PERINTAH (koordinat titik benih mengacu pada gambar rectified kiri dengan --alpha 1)
+   python 4_ukur.py --source video_uji.mp4 --calib calib_stereo.npz --alpha 1 --no-show \
+     --seed-orang 700,300 --seed-objek 688,228 --excl-objek 640,268,32 --objek-tol 6 --isi-objek \
+     --start 1 --end 9 --step 3 --out hasil_orang --gt-tinggi-orang 171
+     (baca baris "Tinggi orang"; baris objek pada perintah ini tidak dipakai)
+   python 4_ukur.py --source video_uji.mp4 --calib calib_stereo.npz --alpha 1 --no-show --zmin 28 \
+     --seed-orang 330,450 --seed-objek 465,265 --objek-tol 6 --isi-objek --axes pca \
+     --start 18.2 --end 18.9 --step 1 --out hasil_objek --gt-obj-panjang 9.5 --gt-obj-lebar 7
+     (baca baris "Objek"; baris orang pada perintah ini tidak dipakai)
+   Memilih sendiri dengan klik: python 4_ukur.py --source video_uji.mp4 --calib calib_stereo.npz --alpha 1 --isi-objek --axes pca --start 18.2 --zmin 28
